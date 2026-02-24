@@ -9,6 +9,7 @@ interface ProjectCardProps {
     liveUrl: string;
     description?: string;
     index?: number;
+    images?: string[];
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -17,7 +18,20 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
     githubUrl,
     liveUrl,
     index = 0,
+    images = [],
 }) => {
+    const [currentImageIndex, setCurrentImageIndex] = React.useState(0);
+
+    React.useEffect(() => {
+        if (images.length <= 1) return;
+
+        const interval = setInterval(() => {
+            setCurrentImageIndex((prev) => (prev + 1) % images.length);
+        }, 3000);
+
+        return () => clearInterval(interval);
+    }, [images]);
+
     const gradients = [
         'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)',
         'linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%)',
@@ -36,11 +50,21 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 className="card-image"
                 style={{ background: gradients[index % gradients.length] }}
             >
-                <div className="card-pattern">
-                    <div className="pattern-line"></div>
-                    <div className="pattern-line"></div>
-                    <div className="pattern-line"></div>
-                </div>
+                {images.length > 0 ? (
+                    images.map((img, i) => (
+                        <div
+                            key={i}
+                            className={`project-image-slide ${i === currentImageIndex ? 'active' : ''}`}
+                            style={{ backgroundImage: `url(${img})` }}
+                        />
+                    ))
+                ) : (
+                    <div className="card-pattern">
+                        <div className="pattern-line"></div>
+                        <div className="pattern-line"></div>
+                        <div className="pattern-line"></div>
+                    </div>
+                )}
             </div>
             <div className="card-overlay">
                 <div className="overlay-content">
