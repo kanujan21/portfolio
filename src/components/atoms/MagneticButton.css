@@ -1,0 +1,39 @@
+.magnetic-link {
+    text-decoration: none;
+    display: inline-block;
+}
+
+.magnetic-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    will-change: transform;
+}
+
+.magnetic-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    will-change: transform;
+    position: relative;
+    z-index: 2;
+}
+
+.magnetic-glow {
+    position: absolute;
+    inset: -4px;
+    background: var(--primary);
+    border-radius: inherit;
+    opacity: 0;
+    filter: blur(15px);
+    transition: opacity 0.4s ease;
+    z-index: 0;
+}
+
+.magnetic-btn:hover .magnetic-glow {
+    opacity: 0.3;
+}

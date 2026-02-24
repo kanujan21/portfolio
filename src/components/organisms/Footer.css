@@ -1,0 +1,71 @@
+/* ============================================================================
+   FOOTER
+   ============================================================================ */
+
+.footer {
+    padding: 40px 20px;
+    margin-top: 40px;
+    position: relative;
+}
+
+.footer-divider {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-copy {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.9rem;
+}
+
+.footer-heart {
+    color: #ff4757;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+
+@media (max-width: 600px) {
+    .footer {
+        padding: 30px 16px 80px;
+    }
+
+    .footer-content {
+        text-align: center;
+    }
+
+    .footer-copy {
+        justify-content: center;
+        font-size: 0.85rem;
+    }
+}

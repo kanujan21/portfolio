@@ -1,0 +1,14 @@
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.form-label {
+    display: block;
+}
+
+.error-text {
+    margin-top: 4px;
+}

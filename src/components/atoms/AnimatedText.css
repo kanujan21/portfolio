@@ -1,0 +1,50 @@
+.animated-text {
+    overflow: hidden;
+}
+
+.anim-word-wrapper {
+    display: inline-block;
+    overflow: hidden;
+    margin-right: 0.3em;
+    vertical-align: top;
+}
+
+.anim-word {
+    display: inline-block;
+    transform: translateY(110%);
+    opacity: 0;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-word.visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.anim-char {
+    display: inline-block;
+    transform: translateY(100%) rotateX(90deg);
+    opacity: 0;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: bottom;
+}
+
+.anim-char.visible {
+    transform: translateY(0) rotateX(0);
+    opacity: 1;
+}
+
+.anim-line {
+    display: inline-block;
+    transform: translateY(40px);
+    opacity: 0;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-line.visible {
+    transform: translateY(0);
+    opacity: 1;
+}

@@ -1,0 +1,329 @@
+/* ============================================================================
+   NAVBAR - Top Header + Side Navigation
+   ============================================================================ */
+
+.top-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px 60px;
+    z-index: 1000;
+    transition: all 0.4s var(--ease-out-expo);
+    animation: fadeInDown 0.8s var(--ease-out-expo) both;
+}
+
+.top-header.scrolled {
+    padding: 16px 60px;
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo */
+.logo {
+    text-decoration: none;
+    position: relative;
+}
+
+.logo-mark {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.logo-mark:hover {
+    transform: scale(1.08);
+}
+
+.logo-hex {
+    transition: all 0.4s var(--ease-out-expo);
+}
+
+.logo-mark:hover .logo-hex {
+    stroke-width: 2;
+    filter: drop-shadow(0 0 6px var(--primary-glow));
+}
+
+.logo-hex-inner {
+    animation: logoRotate 20s linear infinite;
+    transform-origin: center;
+}
+
+@keyframes logoRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.logo-glow {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: 0;
+    filter: blur(15px);
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.logo-mark:hover .logo-glow {
+    opacity: 0.2;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 16px;
+}
+
+.social-link {
+    color: var(--text-muted);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    animation: fadeInDown 0.6s var(--ease-out-expo) both;
+}
+
+.social-link:hover {
+    color: var(--primary);
+    border-color: rgba(0, 255, 157, 0.15);
+    background: var(--primary-dim);
+    transform: translateY(-3px);
+}
+
+/* ============================================================================
+   SIDE NAVIGATION
+   ============================================================================ */
+
+.side-nav {
+    position: fixed;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    background: rgba(20, 20, 25, 0.7);
+    backdrop-filter: blur(15px);
+    padding: 16px 10px;
+    border-radius: 40px;
+    border: 1px solid var(--border);
+    animation: fadeInRight 0.8s var(--ease-out-expo) 0.3s both;
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateY(-50%) translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+    }
+}
+
+.side-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+
+.side-link {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--text-muted);
+    transition: var(--transition);
+    text-decoration: none;
+    animation: fadeIn 0.6s var(--ease-out-expo) both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.side-link:hover,
+.side-link.active {
+    background: var(--primary);
+    color: #0a0a0f;
+    box-shadow: 0 4px 20px var(--primary-glow);
+    transform: scale(1.1);
+}
+
+.link-label {
+    position: absolute;
+    right: 60px;
+    background: var(--primary);
+    color: #0a0a0f;
+    padding: 4px 14px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(10px);
+    transition: var(--transition);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.link-label::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 5px 0 5px 5px;
+    border-style: solid;
+    border-color: transparent transparent transparent var(--primary);
+}
+
+.side-link:hover .link-label {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+
+@media (max-width: 1024px) {
+    .side-nav {
+        right: 20px;
+        padding: 12px 8px;
+    }
+
+    .side-link {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-header {
+        padding: 16px 24px;
+    }
+
+    .top-header.scrolled {
+        padding: 12px 24px;
+    }
+
+    .social-icons {
+        gap: 8px;
+    }
+
+    .social-link {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+@media (max-width: 600px) {
+    .top-header {
+        padding: 14px 16px;
+        background: rgba(10, 10, 15, 0.9);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .logo-text {
+        font-size: 1.3rem;
+    }
+
+    .social-icons {
+        display: none;
+    }
+
+    .side-nav {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        transform: none;
+        border-radius: 20px 20px 0 0;
+        padding: 8px 20px;
+        background: rgba(10, 10, 15, 0.95);
+        backdrop-filter: blur(20px);
+        border: none;
+        border-top: 1px solid var(--border);
+        animation: slideUpNav 0.6s var(--ease-out-expo) 0.3s both;
+    }
+
+    @keyframes slideUpNav {
+        from {
+            opacity: 0;
+            transform: translateY(100%);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .side-nav-links {
+        flex-direction: row;
+        justify-content: space-around;
+        gap: 0;
+    }
+
+    .side-link {
+        width: 48px;
+        height: 48px;
+    }
+
+    .side-link.active {
+        transform: scale(1);
+    }
+
+    .link-label {
+        display: none;
+    }
+}

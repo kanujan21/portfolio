@@ -1,0 +1,17 @@
+.main-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+@media (max-width: 600px) {
+    .main-layout {
+        padding-bottom: 70px;
+        /* Space for the mobile bottom nav */
+    }
+}
+
+.content {
+    flex-grow: 1;
+    width: 100%;
+}

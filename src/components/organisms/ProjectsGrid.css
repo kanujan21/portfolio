@@ -1,0 +1,96 @@
+/* ============================================================================
+   PROJECTS SECTION
+   ============================================================================ */
+
+.projects-section {
+    padding-bottom: 120px;
+}
+
+.section-header {
+    margin-bottom: 60px;
+    max-width: 600px;
+}
+
+.projects-title {
+    font-size: 3rem !important;
+    margin-bottom: 20px;
+}
+
+.section-desc {
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+.projects-masonry {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 60px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    transition: var(--transition);
+    cursor: pointer;
+    border: 1px solid var(--border);
+}
+
+.dot:hover {
+    background: rgba(0, 255, 157, 0.3);
+}
+
+.dot.active {
+    background: var(--primary);
+    width: 32px;
+    border-radius: 5px;
+    box-shadow: 0 0 15px var(--primary-glow);
+    border-color: var(--primary);
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+
+@media (max-width: 1024px) {
+    .projects-masonry {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 968px) {
+    .projects-title {
+        font-size: 2.5rem !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .projects-masonry {
+        grid-template-columns: 1fr;
+        max-width: 550px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .projects-title {
+        font-size: 2rem !important;
+    }
+
+    .projects-section {
+        padding-bottom: 80px;
+    }
+
+    .section-header {
+        margin-bottom: 40px;
+    }
+}
