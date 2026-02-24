@@ -58,6 +58,30 @@
     transform: scale(1.08);
 }
 
+.project-image-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center top;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.project-image-slide.active {
+    opacity: 1;
+    animation: kenBurns 6s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurns {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.1);
+    }
+}
+
 .card-overlay {
     position: absolute;
     top: 0;
